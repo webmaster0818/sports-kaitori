@@ -197,6 +197,30 @@ export default function AirsoftLawPage() {
               （2026年11月21日確認）
             </p>
           </div>
+          <div className="card-field mt-8 max-w-3xl p-6">
+            <h3 className="head text-lg text-ink">18歳未満については都道府県の条例もある</h3>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+              準空気銃の規制とは別に、都道府県の青少年向けの条例で、威力の低いエアガンでも18歳未満への販売が制限される場合があります。東京都は次のように案内しています。
+            </p>
+            <blockquote className="mt-3 text-sm leading-loose text-ink-soft">
+              「東京都青少年の健全な育成に関する条例では、エアガンのうち、発射された弾丸の威力が銃口から50cmの地点で0.135ジュールを超えるもの（おおむね銃口から3mの距離にある四隅を支え持った状態の新聞紙5枚を貫通する力に相当するもの）を、８条がん具類と指定し、18歳未満の青少年に販売等することが禁止され、また、所持させないように努めるように定めています。」
+            </blockquote>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+              神奈川県も、銃口から50センチメートルの地点で0.135ジュールを超えるエアソフトガンを、条例にもとづく有害がん具に指定しています（2006年2月14日の告示）。
+              内容は都道府県ごとに異なるため、お住まいの自治体の案内をご確認ください。
+            </p>
+            <p className="mt-3 text-xs text-muted">
+              出典:{" "}
+              <a href="https://www.tomin-anzen.metro.tokyo.lg.jp/jakunenshien/jyourei-unyou/eiga-tosyo-ichiran/airgun-chuui" target="_blank" rel="noopener noreferrer" className="font-bold text-safety underline">
+                東京都都民安全総合対策本部「ご自宅に下記のエアガンはありませんか？！」
+              </a>
+              、
+              <a href="https://www.pref.kanagawa.jp/docs/t7e/cnt/f4151/p12545.html" target="_blank" rel="noopener noreferrer" className="font-bold text-safety underline">
+                神奈川県「青少年保護育成条例に係る告示（有害がん具類の指定）」
+              </a>
+              （いずれも2026年12月3日確認）
+            </p>
+          </div>
         </div>
       </section>
 
