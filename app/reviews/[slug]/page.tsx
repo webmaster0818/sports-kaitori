@@ -235,6 +235,21 @@ export default async function ReviewDetailPage({
             総合リユース店は「まとめて・すぐに」に強い一方、型番で価値が決まる専門性の高い品物はジャンル専門業者と評価の観点が異なります。実売相場で物差しを持ち、専門業者との相見積もりで比べてから売り先を決めるのが基本です。
           </p>
         </div>
+        {/* 申し込み導線（ASP提供コードを改変せずそのまま出力・2026-12-15設置） */}
+        {r.affiliateHtml && (
+          <div className="mt-8 max-w-3xl rounded-lg border border-line bg-paper-deep p-6">
+            <p className="text-[0.78rem] font-bold text-muted mb-2">PR</p>
+            <p className="text-[0.9rem] leading-relaxed text-ink-soft mb-4">
+              {r.name}の買取は公式サイトから申し込めます。このページに載せた買取方法・手数料・取扱品目は、
+              当サイトが公式サイトで確認した{r.confirmedAt}時点の内容です。条件やキャンペーンは変わりますので、
+              申し込みの前に公式サイトで最新の内容をご確認ください。
+            </p>
+            <div
+              className="text-[0.95rem] font-bold [&_a]:underline"
+              dangerouslySetInnerHTML={{ __html: r.affiliateHtml }}
+            />
+          </div>
+        )}
         {r.affiliateUrl && (
           <div className="mt-8">
             <a href={r.affiliateUrl} rel="sponsored nofollow noopener" target="_blank" className="btn-safety text-sm">

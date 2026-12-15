@@ -24,6 +24,7 @@ export type Review = {
   quickAnswer?: string[]; // 冒頭の要点（既存の公式確認済み記載の要約のみ・任意）
   siloNotes?: Partial<Record<SiloKey, string>>; // 買取対象の明記がないジャンルで、買取不可の明記があるときだけ（任意）
   affiliateUrl: string | null; // 計測リンク(受領まで null = CTA非描画)
+  affiliateHtml?: string; // ASP提供の計測リンク(href・img・パラメータは改変しない。そのまま出力)
 };
 
 export const SILO_LABELS: Record<SiloKey, string> = {
@@ -145,6 +146,8 @@ export const REVIEWS: Review[] = [
     checkBefore: "折れたロッド・ジャンク品の扱いは明記がないため、申込み時に確認してください。出張対応は「※一部の地域を除きます」と記載されているため、対象エリアを公式で確認してから依頼します。",
     confirmedAt: "2026年12月11日",
     affiliateUrl: null,
+    affiliateHtml:
+      `<a href="https://px.a8.net/svt/ejp?a8mat=4BIQI9+EFSMBU+49AW+5YJRM" rel="nofollow">釣具買取専門店 ウェイブ</a> <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIQI9+EFSMBU+49AW+5YJRM" alt="">`,
   },
   {
     slug: "2ndstreet",
