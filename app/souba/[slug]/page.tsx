@@ -56,7 +56,7 @@ export default async function SoubaBrandPage({
           />
           <p className="eyebrow mt-8 mb-4">MARKET DATA — {SILO_LABEL[b.silo]}</p>
           <h1 className="head text-3xl md:text-4xl leading-snug text-ink">
-            {b.name}の実売相場データ
+            {b.name}の買取相場の目安（実売データ）
           </h1>
           <p className="mt-5 max-w-2xl text-[0.95rem] leading-loose text-ink-soft">{b.intro}</p>
           <div className="notice-law mt-8 max-w-3xl p-6">

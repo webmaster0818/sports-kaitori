@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL, SITE_NAME, SITE_TAGLINE } from "./lib/site";
+import { SOUBA, SILO_LABEL } from "./lib/souba";
 
 export const metadata: Metadata = {
   title: `${SITE_NAME}｜${SITE_TAGLINE}`,
@@ -80,6 +81,27 @@ export default function HomePage() {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* メーカー別の買取相場 */}
+      <section className="mx-auto max-w-6xl px-5 pb-14">
+        <h2 className="head rule-safety text-2xl text-ink">メーカー別の買取相場（{SOUBA.length}ブランド）</h2>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink-soft">
+          オークションで売買が成立した価格を、ブランドごとに出典と取得日つきで公開しています。買取店の査定額は、業者の利益や販売コストが差し引かれるため、落札価格より低くなるのが一般的です。
+        </p>
+        {(["airsoft", "fishing", "bikewear"] as const).map((silo) => (
+          <div key={silo} className="mt-6">
+            <h3 className="text-base font-bold text-ink">{SILO_LABEL[silo]}の買取相場</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {SOUBA.filter((b) => b.silo === silo).map((b) => (
+                <li key={b.slug}>
+                  <a href={`/souba/${b.slug}/`} className="btn-outline text-sm">{b.name}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <a href="/souba/" className="mt-6 inline-block text-sm font-bold text-safety">全ブランドの買取相場を一覧で比べる →</a>
       </section>
 
       {/* 法規制注意喚起 */}
