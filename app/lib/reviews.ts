@@ -22,6 +22,9 @@ export type Review = {
   checkBefore: string; // 査定前に確認しておきたい点(事実ベース)
   confirmedAt: string; // 確認日
   quickAnswer?: string[]; // 冒頭の要点（既存の公式確認済み記載の要約のみ・任意）
+  seoTitle?: string; // title（【◯年◯月確認】は自動で付く・任意）
+  h1?: string; // h1（任意）
+  itemGuide?: { title: string; lead: string; rows: { item: string; store: string; shop: string; takuhai: string; visit: string; note: string }[] }; // 品目別の持ち込み先（公式確認済みの記載だけ・任意）
   siloNotes?: Partial<Record<SiloKey, string>>; // 買取対象の明記がないジャンルで、買取不可の明記があるときだけ（任意）
   affiliateUrl: string | null; // 計測リンク(受領まで null = CTA非描画)
   affiliateHtml?: string; // ASP提供の計測リンク(href・img・パラメータは改変しない。そのまま出力)
@@ -37,6 +40,18 @@ export const SILO_LABELS: Record<SiloKey, string> = {
 export const REVIEWS: Review[] = [
   {
     slug: "hardoff",
+    seoTitle: "ハードオフのエアガン・釣具・ヘルメット買取｜売れるものと持ち込み先の店舗",
+    h1: "ハードオフ（HARD OFF）のエアガン・釣具・ヘルメット買取",
+    itemGuide: {
+      title: "品目別に見る、ハードオフグループの持ち込み先",
+      lead: "ハードオフグループは品目ごとに主な取扱店舗が分かれています。看板が「ハードオフ」の店舗に持ち込んでも、エアガンや釣具は担当の店舗が別の場合があります。",
+      rows: [
+        { item: "エアガン・モデルガン", store: "ホビーオフ", shop: "○", takuhai: "○", visit: "×", note: "0.98ジュールを超えるもの、主要部分が金属のもの、カートリッジ式などは取扱不可。宅配は140サイズまで" },
+        { item: "釣り竿・リール・ルアーなどの釣具", store: "オフハウス", shop: "取扱商品に記載", takuhai: "対象に記載", visit: "確認できず", note: "折れ・ガイド破損のあるロッドは公式の記載が食い違うため、先に店舗へ確認" },
+        { item: "バイク用ヘルメット・ウェア", store: "ガレージオフ", shop: "○", takuhai: "×", visit: "×", note: "宅配買取サイトはガレージオフか一部のハードオフ店頭を案内" },
+        { item: "動かない品（ジャンク）", store: "品目ごとの担当店舗", shop: "○", takuhai: "×", visit: "×", note: "動作不良の品は店頭だけで受付" },
+      ],
+    },
     name: "ハードオフ（HARD OFF）",
     company: "株式会社ハードオフコーポレーション",
     license: "新潟県公安委員会 許可番号 461060001043",
@@ -68,6 +83,8 @@ export const REVIEWS: Review[] = [
   },
   {
     slug: "hobbyoff",
+    seoTitle: "ホビーオフのエアガン・モデルガン買取｜売れるものと買取不可の基準",
+    h1: "ホビーオフ（HOBBY OFF）のエアガン・モデルガン買取",
     name: "ホビーオフ（HOBBY OFF）",
     company: "株式会社ハードオフコーポレーション",
     license: "新潟県公安委員会 許可番号 461060001043",

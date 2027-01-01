@@ -18,7 +18,7 @@ export async function generateMetadata({
   if (!r) return {};
   const ym = r.confirmedAt.replace(/(\d+年\d+月).*/, "$1");
   return {
-    title: `${r.name}でエアガン・釣具・バイク用品は売れる？公式情報で検証【${ym}確認】`,
+    title: r.seoTitle ? `${r.seoTitle}【${ym}確認】` : `${r.name}でエアガン・釣具・バイク用品は売れる？公式情報で検証【${ym}確認】`,
     description: `${r.name}(${r.company})がエアガン・釣具・バイクウェアを買取対象としているか、買取方法・費用・古物商許可を公式サイトで一次確認して整理。確認できなかった項目はその旨を記載します。架空の口コミは掲載しません。`,
     alternates: { canonical: `${SITE_URL}/reviews/${r.slug}/` },
   };
@@ -55,7 +55,7 @@ export default async function ReviewDetailPage({
           <Breadcrumbs items={[{ label: "総合リユース店の検証", href: "/reviews/" }, { label: r.name }]} />
           <p className="eyebrow mt-8 mb-4">REVIEW — VERIFIED FACTS</p>
           <h1 className="head text-3xl md:text-4xl leading-snug text-ink">
-            {r.name}でエアガン・釣具・バイク用品は売れる？
+            {r.h1 ?? `${r.name}でエアガン・釣具・バイク用品は売れる？`}
           </h1>
           <p className="mt-5 max-w-2xl text-[0.95rem] leading-loose text-ink-soft">
             このページの情報は、{r.name}の公式サイトを当サイトが直接確認して整理したものです（確認日: {r.confirmedAt}）。伝聞や口コミサイトからの引用はしていません。「買取対象と公式に明記されているか」をジャンル別に切り分け、確認できなかった項目はその旨を記載します。
@@ -74,6 +74,40 @@ export default async function ReviewDetailPage({
             </ul>
             <p className="mt-3 text-[0.8rem] text-muted">公式サイトの記載をもとに整理（確認日: {r.confirmedAt}）。詳細と原文は以下の各項目を参照してください。</p>
           </div>
+        </section>
+      )}
+
+      {r.itemGuide && (
+        <section id="item-guide" className="mx-auto max-w-6xl px-5 pt-12">
+          <h2 className="head rule-safety text-2xl text-ink">{r.itemGuide.title}</h2>
+          <p className="mt-5 max-w-3xl text-[0.92rem] leading-relaxed text-ink-soft">{r.itemGuide.lead}</p>
+          <div className="mt-6 overflow-x-auto">
+            <table className="table-spec min-w-[760px]">
+              <thead>
+                <tr>
+                  <th className="text-left">品目</th>
+                  <th className="text-left">主な取扱店舗</th>
+                  <th className="text-left">店頭</th>
+                  <th className="text-left">宅配</th>
+                  <th className="text-left">出張</th>
+                  <th className="text-left">注意点</th>
+                </tr>
+              </thead>
+              <tbody>
+                {r.itemGuide.rows.map((x) => (
+                  <tr key={x.item}>
+                    <td className="font-bold text-ink">{x.item}</td>
+                    <td>{x.store}</td>
+                    <td>{x.shop}</td>
+                    <td>{x.takuhai}</td>
+                    <td>{x.visit}</td>
+                    <td>{x.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-[0.8rem] text-muted">出典: {r.name}公式サイト（当サイト確認日 {r.confirmedAt}）。エアガンを売る前の法律の確認は<a href="/airsoft/law/" className="underline">法規制の解説</a>へ。</p>
         </section>
       )}
 
